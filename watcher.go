@@ -69,6 +69,7 @@ func NewConfigWatcher[T any](hosts []string, key string, opts ...Option) (*Confi
 		unmarshal: json.Unmarshal,
 	}
 	for _, opt := range opts {
+		// 传递指针，从内部修改选项
 		opt(o)
 	}
 
